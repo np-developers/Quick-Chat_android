@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@drawable/bg_sheet"
+    android:orientation="vertical" android:gravity="center_horizontal"
+    android:paddingTop="28dp" android:paddingBottom="36dp"
+    android:paddingStart="24dp" android:paddingEnd="24dp">
+    <TextView
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Share using QR code"
+        android:textColor="?attr/colorOnSurface"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+    <TextView
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:gravity="center"
+        android:text="Ask the other person to open QuickChat\nand tap the scan button"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textAppearance="?attr/textAppearanceBodyLarge" />
+    <FrameLayout
+        android:layout_width="280dp" android:layout_height="280dp"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/bg_qr_card" android:padding="26dp">
+        <com.quickchat.app.QrView
+            android:id="@+id/qr"
+            android:layout_width="match_parent" android:layout_height="match_parent" />
+    </FrameLayout>
+</LinearLayout>

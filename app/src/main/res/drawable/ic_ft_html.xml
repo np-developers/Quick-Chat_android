@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Main 3D Document Body -->
+    <path
+        android:pathData="M12,4 H29 C30.5,4 31.5,4.5 32.6,5.6 L37.4,10.4 C38.5,11.5 39,12.5 39,14 V38 C39,40.76 36.76,43 34,43 H12 C9.24,43 7,40.76 7,38 V9 C7,6.24 9.24,4 12,4 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="8"
+                android:startY="4"
+                android:endX="38"
+                android:endY="43">
+                <item android:offset="0.0" android:color="#FFFFB066" />
+                <item android:offset="0.45" android:color="#FFFF6D1A" />
+                <item android:offset="1.0" android:color="#FFE63900" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Top-Left Glassmorphic Specular Shine -->
+    <path
+        android:pathData="M12,4 H29 C30.5,4 31.5,4.5 32.6,5.6 L37.4,10.4 C38.5,11.5 39,12.5 39,14 V38 C39,40.76 36.76,43 34,43 H12 C9.24,43 7,40.76 7,38 V9 C7,6.24 9.24,4 12,4 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="13"
+                android:centerY="10"
+                android:gradientRadius="24">
+                <item android:offset="0.0" android:color="#66FFFFFF" />
+                <item android:offset="0.6" android:color="#14FFFFFF" />
+                <item android:offset="1.0" android:color="#00FFFFFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Glass Rim Inner Border -->
+    <path
+        android:pathData="M12,4.4 H29 C30.3,4.4 31.2,4.9 32.2,5.9 L37.1,10.8 C38.1,11.8 38.6,12.7 38.6,14 V38 C38.6,40.54 36.54,42.6 34,42.6 H12 C9.46,42.6 7.4,40.54 7.4,38 V9 C7.4,6.46 9.46,4.4 12,4.4 Z"
+        android:strokeWidth="0.7"
+        android:fillColor="#00000000">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="8"
+                android:startY="4"
+                android:endX="38"
+                android:endY="43">
+                <item android:offset="0.0" android:color="#B3FFFFFF" />
+                <item android:offset="0.5" android:color="#33FFFFFF" />
+                <item android:offset="1.0" android:color="#73FFFFFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Folded Corner Under-Shadow -->
+    <path
+        android:pathData="M29.5,4.5 L39,14 H33 C30.5,14 29,12.5 29,10 V4.5 Z"
+        android:fillColor="#33801B00" />
+
+    <!-- Folded Corner Flap -->
+    <path
+        android:pathData="M29.5,4 C30.6,4 31.5,4.5 32.6,5.6 L37.4,10.4 C38.5,11.5 39,12.4 39,13.5 H33.2 C31.15,13.5 29.5,11.85 29.5,9.8 V4 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="29.5"
+                android:startY="4"
+                android:endX="38"
+                android:endY="13.5">
+                <item android:offset="0.0" android:color="#FFFFE5CC" />
+                <item android:offset="0.55" android:color="#FFFF9E59" />
+                <item android:offset="1.0" android:color="#FFE64D00" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Center HTML5 Shield + '5' Cutout Shadow -->
+    <path
+        android:fillType="evenOdd"
+        android:pathData="M15.4,17.8 H30.6 L29.2,32.8 L23,34.8 L16.8,32.8 L15.4,17.8 Z M27.6,20.8 H18.4 L19,27 H24.8 L24.5,29.8 L23,30.3 L21.5,29.8 L21.3,28.1 H18.8 L19.1,31.4 L23,32.6 L26.9,31.4 L27.4,24.6 H21.2 L21,23.1 H27.4 L27.6,20.8 Z"
+        android:fillColor="#40801B00" />
+
+    <!-- Center HTML5 Shield + '5' Cutout (Matches ic_ft_css style) -->
+    <path
+        android:fillType="evenOdd"
+        android:pathData="M15.4,17 H30.6 L29.2,32 L23,34 L16.8,32 L15.4,17 Z M27.6,20 H18.4 L19,26.2 H24.8 L24.5,29 L23,29.5 L21.5,29 L21.3,27.3 H18.8 L19.1,30.6 L23,31.8 L26.9,30.6 L27.4,23.8 H21.2 L21,22.3 H27.4 L27.6,20 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="15"
+                android:startY="17"
+                android:endX="30"
+                android:endY="34">
+                <item android:offset="0.0" android:color="#FFFFFFFF" />
+                <item android:offset="1.0" android:color="#FFFFE8D6" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Right-Half Two-Tone Shield Highlight -->
+    <path
+        android:pathData="M23,18.2 H29.2 L28,31 L23,32.6 V18.2 Z"
+        android:fillColor="#38FFFFFF" />
+
+</vector>

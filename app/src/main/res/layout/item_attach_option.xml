@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- one option of the "+" panel: round pill with an icon, name below (Google Messages style) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+    android:orientation="vertical" android:gravity="center_horizontal"
+    android:clickable="true" android:focusable="true"
+    android:paddingTop="4dp" android:paddingBottom="12dp">
+    <FrameLayout
+        android:layout_width="72dp" android:layout_height="56dp"
+        android:background="@drawable/bg_attach_pill">
+        <ImageView
+            android:id="@+id/optIcon"
+            android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="center"
+            app:tint="?attr/colorOnSurface" />
+    </FrameLayout>
+    <TextView
+        android:id="@+id/optLabel"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="?attr/colorOnSurface"
+        android:textAppearance="?attr/textAppearanceBodyLarge" />
+</LinearLayout>

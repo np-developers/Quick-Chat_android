@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:clipChildren="false" android:clipToPadding="false"
+    android:paddingStart="24dp" android:paddingEnd="24dp" android:paddingTop="4dp" android:paddingBottom="4dp">
+
+    <TextView
+        android:id="@+id/tvDeleteInfo"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+    <!-- checkbox on the left, text on the right; fully inside the dialog (nothing is cut) -->
+    <com.google.android.material.checkbox.MaterialCheckBox
+        android:id="@+id/cbDeleteFile"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:layout_marginTop="8dp"
+        android:paddingStart="8dp" android:paddingEnd="0dp"
+        android:visibility="gone"
+        android:textColor="?attr/colorOnSurface"
+        android:textAppearance="?attr/textAppearanceBodyLarge" />
+</LinearLayout>

@@ -1,0 +1,129 @@
+<resources>
+    <style name="Theme.QuickChat" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.QC.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.QC.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.QC.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.QC.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.QC.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.QC.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.QC.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.QC.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.QC.TitleSmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.QC.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.QC.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.QC.LabelSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.QC.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.QC.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.QC.BodySmall</item>
+    </style>
+
+    <style name="TextAppearance.QC.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="android:fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.QC.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="android:fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.QC.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.QC.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.QC.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.QC.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.QC.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.QC.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+    <style name="TextAppearance.QC.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+    <style name="TextAppearance.QC.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+    <style name="TextAppearance.QC.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+    <style name="TextAppearance.QC.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+    <style name="TextAppearance.QC.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.QC.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.QC.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+
+    <!-- bold headings of the Connect / Chats tabs -->
+    <style name="TextAppearance.QC.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="fontFamily">@font/google_sans_flex_rounded</item>
+        <item name="android:textFontWeight">700</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- message content keeps the normal system font -->
+    <style name="QC.MessageFont" parent="">
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <!-- translucent bottom-sheet screen for incoming connection requests -->
+    <style name="Theme.QuickChat.Sheet" parent="Theme.QuickChat">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.6</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@style/Anim.QC.Sheet</item>
+    </style>
+
+    <!-- scrim fades in / out, the sheet itself slides (see ConnectionRequestActivity) -->
+    <style name="Anim.QC.Sheet" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/sheet_fade_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/hold</item>
+        <item name="android:activityCloseEnterAnimation">@anim/hold</item>
+        <item name="android:activityCloseExitAnimation">@anim/sheet_fade_out</item>
+    </style>
+</resources>

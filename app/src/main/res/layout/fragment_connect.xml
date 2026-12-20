@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        android:background="@android:color/transparent"
+        app:title="Connect"
+        app:titleTextAppearance="@style/TextAppearance.QC.ToolbarTitle">
+        <!-- my profile photo opens Settings -->
+        <com.quickchat.app.AvatarView
+            android:id="@+id/btnProfile"
+            android:layout_width="36dp" android:layout_height="36dp"
+            android:layout_gravity="end|center_vertical" android:layout_marginEnd="16dp"
+            android:clickable="true" android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:contentDescription="Settings" />
+    </com.google.android.material.appbar.MaterialToolbar>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll" android:clipToPadding="false"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingBottom="24dp"
+            android:animateLayoutChanges="true">
+
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="24dp" android:layout_marginTop="8dp" android:layout_marginBottom="8dp"
+                android:text="You'll appear as"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+            <!-- who I am (tap = rename) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardMe"
+                style="?attr/materialCardViewFilledStyle"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+                android:clickable="true" android:focusable="true"
+                app:cardBackgroundColor="?attr/colorSurface" app:cardCornerRadius="28dp">
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:paddingStart="16dp" android:paddingEnd="16dp"
+                    android:paddingTop="14dp" android:paddingBottom="14dp">
+                    <com.quickchat.app.AvatarView
+                        android:id="@+id/tvAvatar"
+                        android:layout_width="56dp" android:layout_height="56dp" />
+                    <LinearLayout
+                        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:layout_marginStart="16dp" android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/tvMyName"
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:singleLine="true" android:ellipsize="end"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textAppearance="?attr/textAppearanceTitleLarge" />
+                        <TextView
+                            android:id="@+id/tvVisible"
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textAppearance="?attr/textAppearanceBodyMedium" />
+                    </LinearLayout>
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/swVisible"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp" />
+                </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Share screen only: what is being shared (like Quick Share's "Selected files") -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardShare"
+                style="?attr/materialCardViewFilledStyle"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="16dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="?attr/colorSurface" app:cardCornerRadius="28dp">
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/shareHeader"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:clickable="true" android:focusable="true"
+                        android:paddingStart="16dp" android:paddingEnd="16dp"
+                        android:paddingTop="14dp" android:paddingBottom="14dp">
+                        <ImageView
+                            android:layout_width="48dp" android:layout_height="48dp"
+                            android:background="@drawable/bg_sel_avatar" android:padding="13dp"
+                            android:src="@drawable/ic_check" app:tint="?attr/colorOnPrimary" />
+                        <LinearLayout
+                            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                            android:layout_marginStart="16dp" android:orientation="vertical">
+                            <TextView
+                                android:id="@+id/tvShareTitle"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:text="Selected files"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textAppearance="?attr/textAppearanceTitleLarge" />
+                            <TextView
+                                android:id="@+id/tvShareSub"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:textColor="?attr/colorOnSurfaceVariant"
+                                android:textAppearance="?attr/textAppearanceBodyMedium" />
+                        </LinearLayout>
+                        <FrameLayout
+                            android:id="@+id/btnShareToggle"
+                            android:layout_width="56dp" android:layout_height="40dp"
+                            android:background="@drawable/bg_pill_btn"
+                            android:clickable="true" android:focusable="true"
+                            android:contentDescription="Show or hide files">
+                            <ImageView
+                                android:id="@+id/imgShareChevron"
+                                android:layout_width="24dp" android:layout_height="24dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_expand" app:tint="?attr/colorOnSurface" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <!-- the list: grows / shrinks smoothly (height animation), hidden again by itself -->
+                    <FrameLayout
+                        android:id="@+id/shareListWrap"
+                        android:layout_width="match_parent" android:layout_height="0dp"
+                        android:visibility="gone"
+                        android:paddingStart="12dp" android:paddingEnd="12dp">
+                        <LinearLayout
+                            android:id="@+id/shareList"
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+                    </FrameLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnClearFiles"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_gravity="end" android:layout_marginEnd="12dp" android:layout_marginBottom="8dp"
+                        android:text="Clear files" app:icon="@drawable/ic_delete" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/tvNearbyLabel"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="24dp" android:layout_marginTop="24dp" android:layout_marginBottom="8dp"
+                android:text="Nearby devices"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+            <!-- Turn on Bluetooth  ->  finding animation + devices, all inside this card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardNearby"
+                style="?attr/materialCardViewFilledStyle"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+                app:cardBackgroundColor="?attr/colorSurface" app:cardCornerRadius="28dp">
+                <FrameLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:minHeight="240dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_gravity="center" android:orientation="vertical"
+                        android:gravity="center_horizontal" android:paddingTop="64dp" android:paddingBottom="16dp">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnTurnOn"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp" android:layout_marginBottom="40dp"
+                            android:minHeight="52dp" android:paddingStart="28dp" android:paddingEnd="28dp"
+                            android:text="Turn on Bluetooth" />
+
+                        <LinearLayout
+                            android:id="@+id/scanGroup"
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="vertical" android:visibility="gone">
+                            <com.quickchat.app.RadarView
+                                android:id="@+id/radar"
+                                android:layout_width="match_parent" android:layout_height="120dp" />
+                            <TextView
+                                android:id="@+id/tvStatus"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:gravity="center" android:paddingStart="24dp" android:paddingEnd="24dp"
+                                android:paddingTop="4dp" android:paddingBottom="12dp" android:minLines="2"
+                                android:textColor="?attr/colorOnSurfaceVariant"
+                                android:textAppearance="?attr/textAppearanceBodyMedium" />
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/rvPeers"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:nestedScrollingEnabled="false" android:overScrollMode="never" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- top-left of this card: show my QR / scan a QR -->
+                    <LinearLayout
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_gravity="top|start" android:layout_margin="12dp"
+                        android:orientation="horizontal">
+                        <ImageButton
+                            android:id="@+id/btnQrShow"
+                            android:layout_width="40dp" android:layout_height="40dp"
+                            android:enabled="false" android:alpha="0.38"
+                            android:padding="9dp" android:background="@drawable/bg_icon_btn"
+                            android:src="@drawable/ic_qr_code" app:tint="?attr/colorOnPrimaryContainer"
+                            android:contentDescription="Show my QR code" />
+                        <ImageButton
+                            android:id="@+id/btnQrScan"
+                            android:layout_width="40dp" android:layout_height="40dp"
+                            android:enabled="false" android:alpha="0.38"
+                            android:layout_marginStart="8dp"
+                            android:padding="9dp" android:background="@drawable/bg_icon_btn"
+                            android:src="@drawable/ic_qr_scan" app:tint="?attr/colorOnPrimaryContainer"
+                            android:contentDescription="Scan a QR code" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnRescan"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_gravity="top|end" android:layout_margin="8dp"
+                        android:text="Re-scan" app:icon="@drawable/ic_refresh"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

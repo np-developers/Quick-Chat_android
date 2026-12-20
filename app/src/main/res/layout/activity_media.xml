@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    android:orientation="vertical">
+    <FrameLayout
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize">
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            app:navigationIcon="@drawable/ic_back" />
+
+        <!-- selection header: x, count, select all, share, delete -->
+        <LinearLayout
+            android:id="@+id/selBar"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:background="?attr/colorSurfaceContainer"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:visibility="invisible">
+            <ImageButton
+                android:id="@+id/btnSelClose"
+                android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_close" app:tint="?attr/colorOnSurface"
+                android:contentDescription="Cancel selection" />
+            <TextView
+                android:id="@+id/tvSelCount"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:textColor="?attr/colorOnSurface"
+                android:textAppearance="?attr/textAppearanceTitleLarge" />
+            <ImageButton
+                android:id="@+id/btnSelAll"
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_select_all" app:tint="?attr/colorOnSurface"
+                android:contentDescription="Select all" />
+            <ImageButton
+                android:id="@+id/btnSelShare"
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_share" app:tint="?attr/colorOnSurface"
+                android:contentDescription="Share" />
+            <ImageButton
+                android:id="@+id/btnSelDelete"
+                android:layout_width="48dp" android:layout_height="48dp" android:layout_marginEnd="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_delete" app:tint="?attr/colorOnSurface"
+                android:contentDescription="Delete" />
+        </LinearLayout>
+    </FrameLayout>
+    <HorizontalScrollView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:scrollbars="none">
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chips"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:paddingStart="12dp" android:paddingEnd="12dp"
+            app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" />
+    </HorizontalScrollView>
+    <FrameLayout
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_chat_area" android:clipToOutline="true">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvMedia"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:clipToPadding="false" android:paddingStart="6dp" android:paddingEnd="6dp"
+            android:paddingTop="20dp" android:paddingBottom="24dp" />
+        <TextView
+            android:id="@+id/tvEmpty"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:gravity="center" android:padding="32dp"
+            android:text="Nothing in this category yet."
+            android:textAppearance="?attr/textAppearanceBodyMedium" />
+    </FrameLayout>
+</LinearLayout>

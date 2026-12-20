@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- outer frame = spacing around the card (so selected cards never touch each other or the screen edge) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="2dp" android:paddingBottom="2dp"
+    android:clipChildren="false" android:clipToPadding="false">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:background="@drawable/bg_media_row" android:duplicateParentState="true"
+        android:paddingStart="12dp" android:paddingEnd="16dp" android:paddingTop="10dp" android:paddingBottom="10dp">
+        <FrameLayout
+            android:layout_width="52dp" android:layout_height="52dp"
+            android:background="@drawable/bg_file_icon" android:clipToOutline="true">
+            <ImageView
+                android:id="@+id/ivIcon"
+                android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" />
+            <ImageView
+                android:id="@+id/ivThumb"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:scaleType="centerCrop" android:visibility="gone" />
+            <!-- selected: the whole tile turns into a round tick -->
+            <ImageView
+                android:id="@+id/ivCheck"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:background="@drawable/bg_sel_avatar" android:padding="14dp"
+                android:src="@drawable/ic_sel_check" android:visibility="gone" />
+        </FrameLayout>
+        <LinearLayout
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginStart="16dp" android:orientation="vertical">
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:ellipsize="middle" android:singleLine="true"
+                android:textColor="?attr/colorOnSurface"
+                android:textAppearance="?attr/textAppearanceBodyLarge" />
+            <TextView
+                android:id="@+id/tvSub"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:singleLine="true" android:ellipsize="end"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textAppearance="?attr/textAppearanceBodySmall" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

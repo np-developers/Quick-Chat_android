@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <!-- delivered: two outlined circles (the back one is cut where the front one starts), identical tick in each -->
+    <path
+        android:strokeColor="?attr/colorOnSurfaceVariant" android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M12,6.71A6.4,6.4 0 1,0 12,17.29" />
+    <path
+        android:strokeColor="?attr/colorOnSurfaceVariant" android:strokeWidth="1.5"
+        android:pathData="M22,12a6.4,6.4 0 1,0 -12.8,0a6.4,6.4 0 1,0 12.8,0Z" />
+    <path
+        android:strokeColor="?attr/colorOnSurfaceVariant" android:strokeWidth="1.6"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M3.3,12.3L5.1,14.1L8.1,10.4M13.3,12.3L15.1,14.1L18.1,10.4" />
+</vector>

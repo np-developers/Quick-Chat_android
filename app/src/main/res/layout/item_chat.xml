@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:clipChildren="false" android:clipToPadding="false">
+
+    <!-- rounded highlight of a selected chat (fades in / out) -->
+    <View
+        android:id="@+id/vSelBg"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:layout_marginStart="8dp" android:layout_marginEnd="8dp"
+        android:layout_marginTop="1dp" android:layout_marginBottom="1dp"
+        android:background="@drawable/bg_chat_selected" android:alpha="0" />
+
+    <LinearLayout
+        android:id="@+id/rowCard"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:background="@drawable/bg_row_ripple"
+        android:paddingStart="16dp" android:paddingEnd="20dp" android:paddingTop="14dp" android:paddingBottom="14dp">
+
+        <FrameLayout
+            android:layout_width="52dp" android:layout_height="52dp">
+            <TextView
+                android:id="@+id/tvAvatar"
+                android:layout_width="52dp" android:layout_height="52dp"
+                android:gravity="center" android:textColor="@android:color/white"
+                android:textSize="22sp" />
+            <ImageView
+                android:id="@+id/ivCheck"
+                android:layout_width="52dp" android:layout_height="52dp"
+                android:padding="14dp"
+                android:background="@drawable/bg_sel_avatar"
+                android:src="@drawable/ic_sel_check"
+                android:visibility="gone" android:importantForAccessibility="no" />
+            <View
+                android:id="@+id/vOnline"
+                android:layout_width="16dp" android:layout_height="16dp"
+                android:layout_gravity="bottom|end"
+                android:background="@drawable/bg_online_dot" android:visibility="gone" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginStart="16dp" android:orientation="vertical">
+            <TextView
+                android:id="@+id/tvName"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:singleLine="true" android:ellipsize="end"
+                android:includeFontPadding="true" android:paddingTop="1dp" android:paddingBottom="1dp"
+                android:textColor="?attr/colorOnSurface" android:textSize="17sp" />
+            <TextView
+                android:id="@+id/tvLast"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:singleLine="true" android:ellipsize="end"
+                android:fontFamily="sans-serif" android:includeFontPadding="true"
+                android:paddingTop="1dp" android:paddingBottom="1dp"
+                android:textColor="?attr/colorOnSurfaceVariant" android:textSize="15sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="8dp" android:orientation="vertical" android:gravity="end">
+            <TextView
+                android:id="@+id/tvTime"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="?attr/colorOnSurfaceVariant" android:textSize="13sp" />
+            <LinearLayout
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <ImageView
+                    android:id="@+id/ivPin"
+                    android:layout_width="18dp" android:layout_height="18dp"
+                    android:src="@drawable/ic_pin" app:tint="?attr/colorOnSurfaceVariant"
+                    android:visibility="gone" android:importantForAccessibility="no" />
+                <TextView
+                    android:id="@+id/tvUnread"
+                    android:layout_width="22dp" android:layout_height="22dp" android:layout_marginStart="4dp"
+                    android:background="@drawable/bg_badge" android:gravity="center"
+                    android:textColor="?attr/colorOnPrimary" android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

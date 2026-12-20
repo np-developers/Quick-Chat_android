@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    android:orientation="vertical">
+
+    <!-- top bar: title + search + settings (Google Messages style) -->
+    <FrameLayout
+        android:layout_width="match_parent" android:layout_height="72dp">
+        <LinearLayout
+            android:id="@+id/topBar"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:paddingStart="20dp" android:paddingEnd="8dp">
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="QuickChat" android:singleLine="true"
+                android:textColor="?attr/colorOnSurface"
+                android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+            <ImageButton
+                android:id="@+id/btnSearch"
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_search" app:tint="?attr/colorOnSurface"
+                android:contentDescription="Search" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/searchBar"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:paddingStart="8dp" android:paddingEnd="8dp"
+            android:background="@android:color/transparent" android:visibility="gone">
+            <ImageButton
+                android:id="@+id/btnSearchBack"
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_back" app:tint="?attr/colorOnSurface"
+                android:contentDescription="Back" />
+            <EditText
+                android:id="@+id/etSearch"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:background="@null" android:hint="Search chats"
+                android:inputType="text" android:imeOptions="actionSearch|flagNoExtractUi"
+                android:singleLine="true" android:textSize="18sp"
+                android:textColor="?attr/colorOnSurface"
+                android:textColorHint="?attr/colorOnSurfaceVariant" />
+            <ImageButton
+                android:id="@+id/btnSearchClear"
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_close" app:tint="?attr/colorOnSurfaceVariant"
+                android:contentDescription="Clear" />
+        </LinearLayout>
+        <!-- selection bar (long press on a chat): same colour as the status bar behind it -->
+        <LinearLayout
+            android:id="@+id/selectBar"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:paddingStart="8dp" android:paddingEnd="4dp"
+            android:background="@android:color/transparent"
+            android:clickable="true" android:focusable="true" android:visibility="gone">
+            <ImageButton
+                android:id="@+id/btnSelClose"
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_close" app:tint="?attr/colorOnSurface"
+                android:contentDescription="Cancel selection" />
+            <TextView
+                android:id="@+id/tvSelCount"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginStart="12dp" android:singleLine="true"
+                android:textColor="?attr/colorOnSurface" android:textSize="22sp" />
+            <ImageButton
+                android:id="@+id/btnSelPin"
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_pin" app:tint="?attr/colorOnSurface"
+                android:contentDescription="Pin" />
+            <ImageButton
+                android:id="@+id/btnSelRename"
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_edit_outline" app:tint="?attr/colorOnSurface"
+                android:contentDescription="Rename" />
+            <ImageButton
+                android:id="@+id/btnSelDelete"
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_delete" app:tint="?attr/colorOnSurface"
+                android:contentDescription="Delete" />
+            <ImageButton
+                android:id="@+id/btnSelMore"
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_more" app:tint="?attr/colorOnSurface"
+                android:contentDescription="More options" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- big rounded sheet with the chat list -->
+    <FrameLayout
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:background="@drawable/bg_chat_area" android:clipToOutline="true">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvChats"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:clipToPadding="false" android:paddingTop="12dp" android:paddingBottom="8dp" />
+        <TextView
+            android:id="@+id/tvEmpty"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:gravity="center" android:padding="32dp"
+            android:text="No chats yet.\nConnect to a nearby device from the Connect tab."
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textAppearance="?attr/textAppearanceBodyMedium" />
+    </FrameLayout>
+</LinearLayout>

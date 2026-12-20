@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:clipChildren="false" android:clipToPadding="false"
+    android:paddingStart="12dp" android:paddingEnd="12dp">
+
+    <TextView
+        android:id="@+id/tvDay"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:paddingTop="16dp" android:paddingBottom="12dp"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textAppearance="?attr/textAppearanceLabelLarge" android:visibility="gone" />
+
+    <FrameLayout
+        android:id="@+id/row"
+        android:clipChildren="false" android:clipToPadding="false"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+
+        <!-- selection circle (only in selection mode) -->
+        <ImageView
+            android:id="@+id/ivSel"
+            android:layout_width="24dp" android:layout_height="24dp"
+            android:layout_gravity="start|center_vertical" android:layout_marginStart="2dp"
+            android:visibility="gone" />
+
+        <FrameLayout
+            android:id="@+id/wrap"
+            android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                app:cardElevation="0dp" app:strokeWidth="0dp">
+                <LinearLayout
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:id="@+id/thumbWrap"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:visibility="gone">
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:id="@+id/ivThumb"
+                            android:layout_width="220dp" android:layout_height="180dp"
+                            android:scaleType="centerCrop" />
+                        <ImageView
+                            android:id="@+id/ivPlay"
+                            android:layout_width="44dp" android:layout_height="44dp"
+                            android:layout_gravity="center" android:padding="10dp"
+                            android:background="@drawable/bg_play_overlay"
+                            android:src="@drawable/ic_play" app:tint="@android:color/white"
+                            android:visibility="gone" />
+                    </FrameLayout>
+
+                    <!-- several pictures / videos sent together: WhatsApp style 2 / 3 / 4 tiles (+N) -->
+                    <com.quickchat.app.MediaGridView
+                        android:id="@+id/grid"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:visibility="gone" />
+
+                    <!-- voice message: play / pause, progress bar (drag to seek), time -->
+                    <LinearLayout
+                        android:id="@+id/voiceRow"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:minWidth="250dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingStart="10dp" android:paddingEnd="14dp"
+                        android:paddingTop="8dp" android:paddingBottom="8dp"
+                        android:visibility="gone">
+                        <ImageView
+                            android:id="@+id/ivVoiceBtn"
+                            android:layout_width="44dp" android:layout_height="44dp"
+                            android:padding="10dp" android:contentDescription="Play / pause" />
+                        <LinearLayout
+                            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                            android:layout_marginStart="4dp" android:orientation="vertical">
+                            <SeekBar
+                                android:id="@+id/seekVoice"
+                                android:layout_width="match_parent" android:layout_height="28dp"
+                                android:max="1000" android:splitTrack="false"
+                                android:paddingStart="10dp" android:paddingEnd="10dp" />
+                            <TextView
+                                android:id="@+id/tvVoiceTime"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp" android:fontFamily="sans-serif"
+                                android:textSize="12sp" android:text="0:00" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- file: rounded coloured type tile (ring + X while sending), name, one info line, thin bar -->
+                    <LinearLayout
+                        android:id="@+id/fileRow"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:minWidth="236dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingStart="12dp" android:paddingEnd="16dp"
+                        android:paddingTop="12dp" android:paddingBottom="12dp">
+                        <FrameLayout
+                            android:id="@+id/fileIconBox"
+                            android:layout_width="56dp" android:layout_height="56dp">
+                            <ImageView
+                                android:id="@+id/ivFile"
+                                android:layout_width="26dp" android:layout_height="26dp"
+                                android:layout_gravity="center" />
+                            <TextView
+                                android:id="@+id/tvExt"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:layout_gravity="bottom" android:layout_marginBottom="5dp"
+                                android:gravity="center" android:singleLine="true"
+                                android:textColor="@android:color/white" android:textSize="10sp"
+                                android:textStyle="bold" android:visibility="gone" />
+                            <!-- ring with the percentage inside while a file is moving -->
+                            <com.google.android.material.progressindicator.CircularProgressIndicator
+                                android:id="@+id/ring"
+                                android:layout_width="56dp" android:layout_height="56dp"
+                                android:layout_gravity="center" android:max="100"
+                                app:indicatorSize="38dp" app:trackThickness="3dp"
+                                app:trackCornerRadius="2dp"
+                                android:visibility="gone" />
+                            <!-- percentage sits inside the ring -->
+                            <TextView
+                                android:id="@+id/tvPct"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:layout_gravity="center" android:includeFontPadding="false"
+                                android:textColor="@android:color/white" android:textSize="11sp"
+                                android:textStyle="bold" android:singleLine="true"
+                                android:visibility="gone" />
+                        </FrameLayout>
+                        <LinearLayout
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp" android:orientation="vertical">
+                            <TextView
+                                android:id="@+id/tvName"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:ellipsize="middle" android:singleLine="true"
+                                android:textSize="15sp" android:textStyle="bold" />
+                            <TextView
+                                android:id="@+id/tvSize"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp" android:singleLine="true"
+                                android:ellipsize="end" android:textSize="12.5sp" />
+                            <TextView
+                                android:id="@+id/tvSpeed"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp" android:singleLine="true"
+                                android:textSize="12sp" android:visibility="gone" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- message text (or the caption sent together with a file) -->
+                    <TextView
+                        android:id="@+id/tvText"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:paddingStart="14dp" android:paddingEnd="14dp"
+                        android:paddingTop="9dp" android:paddingBottom="9dp"
+                        android:fontFamily="sans-serif" android:textSize="16sp"
+                        android:includeFontPadding="true" />
+                    <TextView
+                        android:id="@+id/tvMore"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="2dp" android:paddingBottom="9dp"
+                        android:text="View more" android:textStyle="bold" android:textSize="14sp"
+                        android:background="?attr/selectableItemBackground"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvMeta"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="3dp"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textAppearance="?attr/textAppearanceLabelSmall" android:visibility="gone" />
+
+    <!-- delivery / read tick: slides open under my message when it is tapped -->
+    <FrameLayout
+        android:id="@+id/receiptBox"
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:clipChildren="true" android:visibility="gone">
+        <ImageView
+            android:id="@+id/ivReceipt"
+            android:layout_width="18dp" android:layout_height="18dp"
+            android:layout_gravity="end|center_vertical" android:layout_marginEnd="6dp"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+</LinearLayout>

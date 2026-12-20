@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/chatRoot"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent" android:layout_height="64dp">
+
+            <!-- normal header: back, avatar, name (tap = shared files), menu -->
+            <LinearLayout
+                android:id="@+id/headerBar"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <ImageButton
+                    android:id="@+id/btnBack"
+                    android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="4dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_back" app:tint="?attr/colorOnSurface"
+                    android:contentDescription="Back" />
+                <LinearLayout
+                    android:id="@+id/header"
+                    android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:background="?attr/selectableItemBackground"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:paddingStart="4dp" android:paddingEnd="8dp">
+                    <TextView
+                        android:id="@+id/tvAvatar"
+                        android:layout_width="40dp" android:layout_height="40dp"
+                        android:background="@drawable/bg_avatar" android:gravity="center"
+                        android:textColor="?attr/colorOnPrimaryContainer"
+                        android:textAppearance="?attr/textAppearanceTitleMedium" />
+                    <LinearLayout
+                        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:layout_marginStart="12dp" android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/tvTitle"
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:singleLine="true" android:ellipsize="end"
+                            android:includeFontPadding="true" android:paddingTop="1dp" android:paddingBottom="1dp"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textAppearance="?attr/textAppearanceTitleMedium" />
+                        <TextView
+                            android:id="@+id/tvSubtitle"
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:singleLine="true"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textAppearance="?attr/textAppearanceBodySmall" />
+                    </LinearLayout>
+                </LinearLayout>
+                <ImageButton
+                    android:id="@+id/btnMenu"
+                    android:layout_width="48dp" android:layout_height="48dp" android:layout_marginEnd="4dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_more" app:tint="?attr/colorOnSurfaceVariant"
+                    android:contentDescription="More" />
+            </LinearLayout>
+
+            <!-- selection mode header: X, count, copy, delete, more -->
+            <LinearLayout
+                android:id="@+id/selectBar"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:background="?attr/colorSurfaceContainer" android:visibility="gone">
+                <ImageButton
+                    android:id="@+id/btnSelClose"
+                    android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="4dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_close" app:tint="?attr/colorOnSurface"
+                    android:contentDescription="Cancel selection" />
+                <TextView
+                    android:id="@+id/tvSelCount"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textAppearance="?attr/textAppearanceTitleLarge" />
+                <ImageButton
+                    android:id="@+id/btnSelCopy"
+                    android:layout_width="48dp" android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_copy" app:tint="?attr/colorOnSurface"
+                    android:contentDescription="Copy" />
+                <ImageButton
+                    android:id="@+id/btnSelDelete"
+                    android:layout_width="48dp" android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_delete" app:tint="?attr/colorOnSurface"
+                    android:contentDescription="Delete" />
+                <ImageButton
+                    android:id="@+id/btnSelMore"
+                    android:layout_width="48dp" android:layout_height="48dp" android:layout_marginEnd="4dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_more" app:tint="?attr/colorOnSurface"
+                    android:contentDescription="More" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- rounded chat area like Google Messages -->
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:background="@drawable/bg_chat_area" android:clipToOutline="true"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv"
+                    android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:clipToPadding="false" android:paddingTop="12dp" android:paddingBottom="8dp" />
+
+                <!-- shows up (bottom right, just above the send button) once the chat is scrolled up a little -->
+                <ImageButton
+                    android:id="@+id/btnScrollDown"
+                    android:layout_width="44dp" android:layout_height="44dp"
+                    android:layout_gravity="bottom|end" android:layout_marginEnd="14dp" android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_scroll_down"
+                    android:elevation="4dp"
+                    android:src="@drawable/ic_arrow_down" app:tint="?attr/colorOnSurface"
+                    android:contentDescription="Scroll to latest message"
+                    android:alpha="0" android:scaleX="0.8" android:scaleY="0.8"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvOffline"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="?attr/colorSecondaryContainer" android:textColor="?attr/colorOnSecondaryContainer"
+                android:gravity="center" android:padding="8dp" android:visibility="gone"
+                android:text="Not connected. Reconnect from the Connect tab." />
+
+            <!-- files waiting to be sent: add a message, then send together -->
+            <HorizontalScrollView
+                android:id="@+id/stagedScroll"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:scrollbars="none" android:overScrollMode="never"
+                android:clipToPadding="false" android:paddingStart="12dp" android:paddingEnd="12dp"
+                android:visibility="gone">
+                <LinearLayout
+                    android:id="@+id/stagedList"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:id="@+id/inputBar"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="bottom"
+                android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="6dp" android:paddingBottom="8dp">
+                <LinearLayout
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:background="@drawable/bg_input"
+                    android:orientation="horizontal" android:gravity="bottom">
+                    <ImageButton
+                        android:id="@+id/btnAttach"
+                        android:layout_width="48dp" android:layout_height="56dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:src="@drawable/ic_add" app:tint="?attr/colorOnSurfaceVariant"
+                        android:contentDescription="Attach" />
+                    <!-- grows up to 5 rows, then scrolls -->
+                    <EditText
+                        android:id="@+id/etMsg"
+                        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:background="@null" android:hint="Text message"
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:imeOptions="flagNoExtractUi"
+                        android:minLines="1" android:maxLines="5" android:scrollbars="vertical"
+                        android:gravity="center_vertical|start"
+                        android:minHeight="56dp" android:paddingTop="12dp" android:paddingBottom="12dp"
+                        android:textSize="16sp" android:fontFamily="sans-serif"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textColorHint="?attr/colorOnSurfaceVariant" />
+                    <ImageButton
+                        android:id="@+id/btnEmoji"
+                        android:layout_width="44dp" android:layout_height="56dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:src="@drawable/ic_emoji" app:tint="?attr/colorOnSurfaceVariant"
+                        android:contentDescription="Emoji" />
+                    <ImageButton
+                        android:id="@+id/btnGallery"
+                        android:layout_width="48dp" android:layout_height="56dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:src="@drawable/ic_gallery" app:tint="?attr/colorOnSurfaceVariant"
+                        android:contentDescription="Photos and videos" />
+                </LinearLayout>
+                <ImageButton
+                    android:id="@+id/btnSend"
+                    android:layout_width="56dp" android:layout_height="56dp" android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_send" android:src="@drawable/ic_voice"
+                    app:tint="?attr/colorOnTertiaryContainer" android:contentDescription="Send" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/recBar"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:padding="8dp" android:visibility="gone">
+                <ImageButton
+                    android:id="@+id/btnRecCancel"
+                    android:layout_width="56dp" android:layout_height="56dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_delete" app:tint="?attr/colorError"
+                    android:contentDescription="Cancel" />
+                <TextView
+                    android:id="@+id/tvRec"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:gravity="center" android:textAppearance="?attr/textAppearanceTitleMedium" />
+                <ImageButton
+                    android:id="@+id/btnRecSend"
+                    android:layout_width="56dp" android:layout_height="56dp"
+                    android:background="@drawable/bg_send" android:src="@drawable/ic_send"
+                    app:tint="?attr/colorOnTertiaryContainer" android:contentDescription="Send voice" />
+            </LinearLayout>
+
+            <androidx.emoji2.emojipicker.EmojiPickerView
+                android:id="@+id/emojiPicker"
+                android:layout_width="match_parent" android:layout_height="280dp"
+                android:visibility="gone" />
+
+            <!-- "+" panel: as tall as the keyboard; the thin capsule (or the whole panel) can be swiped down -->
+            <com.quickchat.app.AttachPanelLayout
+                android:id="@+id/attachPanel"
+                android:layout_width="match_parent" android:layout_height="0dp"
+                android:background="@drawable/bg_attach_panel"
+                android:orientation="vertical" android:visibility="gone">
+                <FrameLayout
+                    android:layout_width="match_parent" android:layout_height="28dp">
+                    <View
+                        android:layout_width="36dp" android:layout_height="5dp"
+                        android:layout_gravity="center" android:background="@drawable/bg_handle"
+                        android:alpha="0.55" />
+                </FrameLayout>
+                <LinearLayout
+                    android:id="@+id/attachRow"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:weightSum="3"
+                    android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="8dp" />
+            </com.quickchat.app.AttachPanelLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Drag & Drop Overlay -->
+    <FrameLayout
+        android:id="@+id/dropOverlay"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <View
+            android:id="@+id/dropScrim"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:background="?attr/colorSurface" android:alpha="0" />
+
+        <LinearLayout
+            android:id="@+id/dropCard"
+            android:layout_width="280dp" android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_drop_zone"
+            android:elevation="6dp"
+            android:clipChildren="false" android:clipToPadding="false"
+            android:orientation="vertical" android:gravity="center_horizontal"
+            android:paddingStart="24dp" android:paddingEnd="24dp"
+            android:paddingTop="40dp" android:paddingBottom="32dp">
+
+            <FrameLayout
+                android:id="@+id/dropIconBg"
+                android:layout_width="84dp" android:layout_height="84dp"
+                android:clipChildren="false" android:clipToPadding="false"
+                android:background="@drawable/bg_big_circle">
+                <ImageView
+                    android:id="@+id/ivDropIcon"
+                    android:layout_width="40dp" android:layout_height="40dp"
+                    android:layout_gravity="center" android:padding="3dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_file"
+                    app:tint="?attr/colorOnPrimaryContainer" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvDropTitle"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="Drop files here"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="?attr/colorOnSurface"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/tvDropSub"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Add to chat"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:gravity="center" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

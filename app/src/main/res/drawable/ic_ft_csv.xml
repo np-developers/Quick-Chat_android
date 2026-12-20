@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="160dp"
+    android:height="180dp"
+    android:viewportWidth="160"
+    android:viewportHeight="180">
+
+    <!-- Soft Drop Shadow -->
+    <path
+        android:pathData="M 35 17 L 99 17 C 103 17 105.5 18.2 108.5 21.2 L 141.8 54.5 C 144.8 57.5 145 60 145 64 L 145 149 C 145 160.05 136.05 169 125 169 L 35 169 C 23.95 169 15 160.05 15 149 L 15 37 C 15 25.95 23.95 17 35 17 Z"
+        android:fillColor="#221D2B4E" />
+
+    <!-- Document Body with Gradient -->
+    <path
+        android:pathData="M 35 12 L 99 12 C 103 12 105.5 13.2 108.5 16.2 L 141.8 49.5 C 144.8 52.5 145 55 145 59 L 145 144 C 145 155.05 136.05 164 125 164 L 35 164 C 23.95 164 15 155.05 15 144 L 15 32 C 15 20.95 23.95 12 35 12 Z"
+        android:strokeColor="#D0DFF6"
+        android:strokeWidth="1.2">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="28"
+                android:startY="18"
+                android:endX="138"
+                android:endY="158">
+                <item android:offset="0.0" android:color="#FFFFFF" />
+                <item android:offset="0.52" android:color="#F4F8FD" />
+                <item android:offset="1.0" android:color="#E3ECFA" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Glossy Inner Rim Highlight -->
+    <path
+        android:pathData="M 35.5 15.5 L 98.5 15.5 C 101.5 15.5 103.5 16.5 106 19 L 139 52 C 141.5 54.5 141.5 56.5 141.5 59.5 L 141.5 143.5 C 141.5 152.6 134.1 160.5 125 160.5 L 35.5 160.5 C 26.4 160.5 18.5 152.6 18.5 143.5 L 18.5 32.5 C 18.5 23.4 26.4 15.5 35.5 15.5 Z"
+        android:strokeColor="#F2FFFFFF"
+        android:strokeWidth="2.2" />
+
+    <!-- Folded Flap Cast Shadow -->
+    <path
+        android:pathData="M 101 12 L 101 43 C 101 52.5 108.5 60 118 60 L 145 60 L 145 53 L 104 12 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="132"
+                android:startY="28"
+                android:endX="98"
+                android:endY="62">
+                <item android:offset="0.0" android:color="#38000000" />
+                <item android:offset="0.65" android:color="#16000000" />
+                <item android:offset="1.0" android:color="#00000000" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Folded Corner Flap -->
+    <path
+        android:pathData="M 102 12 C 104.5 12 106.5 13.3 108.8 15.6 L 142.4 49.2 C 144.7 51.5 145 53.5 145 56 L 116 56 C 108.27 56 102 49.73 102 42 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="104"
+                android:startY="52"
+                android:endX="138"
+                android:endY="18">
+                <item android:offset="0.0" android:color="#FFFFFF" />
+                <item android:offset="0.55" android:color="#E5EFFC" />
+                <item android:offset="1.0" android:color="#CBDCF6" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Flap Crease Highlight -->
+    <path
+        android:pathData="M 102.5 13.5 L 102.5 41.5 C 102.5 49.2 108.8 55.5 116.5 55.5 L 144 55.5"
+        android:strokeColor="#A6FFFFFF"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round" />
+
+    <!-- CSV Card, Green Banner, Vector Letters & 3x3 Grid -->
+    <path android:pathData="M 43.00 52.00 H 113.00 A 10.00 10.00 0 0 1 123.00 62.00 V 132.00 A 10.00 10.00 0 0 1 113.00 142.00 H 43.00 A 10.00 10.00 0 0 1 33.00 132.00 V 62.00 A 10.00 10.00 0 0 1 43.00 52.00 Z" android:fillColor="#E9F1FB" />
+    <path android:pathData="M 38.00 45.00 H 108.00 A 9.00 9.00 0 0 1 117.00 54.00 V 70.00 A 9.00 9.00 0 0 1 108.00 79.00 H 38.00 A 9.00 9.00 0 0 1 29.00 70.00 V 54.00 A 9.00 9.00 0 0 1 38.00 45.00 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="29" android:startY="45" android:endX="117" android:endY="79">
+                <item android:offset="0.0" android:color="#39C442" />
+                <item android:offset="1.0" android:color="#189A2C" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M 61 57.5 C 59.5 55.2 57.2 54.2 54.5 54.2 C 50.2 54.2 47.5 57.4 47.5 61.6 C 47.5 65.8 50.2 69 54.5 69 C 57.2 69 59.5 67.8 61 65.5 M 78 56.8 C 76.5 55 74.2 54.2 71.8 54.2 C 68.5 54.2 66.5 55.8 66.5 58.1 C 66.5 60.5 68.5 61.3 72.5 62.2 C 76.2 63.1 78.2 64.2 78.2 66.5 C 78.2 68.8 76 70.2 72.2 70.2 C 69.2 70.2 66.8 69.1 65.5 67.2 M 83.5 54.5 L 89.5 69 L 95.5 54.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path android:pathData="M 44.00 90.00 H 59.00 A 3.00 3.00 0 0 1 62.00 93.00 V 95.00 A 3.00 3.00 0 0 1 59.00 98.00 H 44.00 A 3.00 3.00 0 0 1 41.00 95.00 V 93.00 A 3.00 3.00 0 0 1 44.00 90.00 Z M 44.00 104.00 H 59.00 A 3.00 3.00 0 0 1 62.00 107.00 V 109.00 A 3.00 3.00 0 0 1 59.00 112.00 H 44.00 A 3.00 3.00 0 0 1 41.00 109.00 V 107.00 A 3.00 3.00 0 0 1 44.00 104.00 Z M 44.00 118.00 H 59.00 A 3.00 3.00 0 0 1 62.00 121.00 V 123.00 A 3.00 3.00 0 0 1 59.00 126.00 H 44.00 A 3.00 3.00 0 0 1 41.00 123.00 V 121.00 A 3.00 3.00 0 0 1 44.00 118.00 Z" android:fillColor="#42BD51" />
+    <path android:pathData="M 71.00 90.00 H 86.00 A 3.00 3.00 0 0 1 89.00 93.00 V 95.00 A 3.00 3.00 0 0 1 86.00 98.00 H 71.00 A 3.00 3.00 0 0 1 68.00 95.00 V 93.00 A 3.00 3.00 0 0 1 71.00 90.00 Z M 71.00 104.00 H 86.00 A 3.00 3.00 0 0 1 89.00 107.00 V 109.00 A 3.00 3.00 0 0 1 86.00 112.00 H 71.00 A 3.00 3.00 0 0 1 68.00 109.00 V 107.00 A 3.00 3.00 0 0 1 71.00 104.00 Z M 71.00 118.00 H 86.00 A 3.00 3.00 0 0 1 89.00 121.00 V 123.00 A 3.00 3.00 0 0 1 86.00 126.00 H 71.00 A 3.00 3.00 0 0 1 68.00 123.00 V 121.00 A 3.00 3.00 0 0 1 71.00 118.00 Z" android:fillColor="#2B9840" />
+    <path android:pathData="M 98.00 90.00 H 113.00 A 3.00 3.00 0 0 1 116.00 93.00 V 95.00 A 3.00 3.00 0 0 1 113.00 98.00 H 98.00 A 3.00 3.00 0 0 1 95.00 95.00 V 93.00 A 3.00 3.00 0 0 1 98.00 90.00 Z M 98.00 104.00 H 113.00 A 3.00 3.00 0 0 1 116.00 107.00 V 109.00 A 3.00 3.00 0 0 1 113.00 112.00 H 98.00 A 3.00 3.00 0 0 1 95.00 109.00 V 107.00 A 3.00 3.00 0 0 1 98.00 104.00 Z M 98.00 118.00 H 113.00 A 3.00 3.00 0 0 1 116.00 121.00 V 123.00 A 3.00 3.00 0 0 1 113.00 126.00 H 98.00 A 3.00 3.00 0 0 1 95.00 123.00 V 121.00 A 3.00 3.00 0 0 1 98.00 118.00 Z" android:fillColor="#36AE47" />
+</vector>

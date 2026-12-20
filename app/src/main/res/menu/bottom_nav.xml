@@ -1,0 +1,4 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_connect" android:icon="@drawable/ic_connect" android:title="Connect" />
+    <item android:id="@+id/nav_chats" android:icon="@drawable/ic_chat" android:title="Chats" />
+</menu>

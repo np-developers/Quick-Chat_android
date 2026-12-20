@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- preview of the capsule navigation -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="104dp"
+    android:background="@drawable/bg_prev_screen" android:clipToOutline="true">
+    <!-- tiny screen: header + two chat rows -->
+    <View android:layout_width="44dp" android:layout_height="6dp"
+        android:layout_marginStart="10dp" android:layout_marginTop="10dp"
+        android:background="@drawable/bg_prev_line" />
+    <View android:layout_width="match_parent" android:layout_height="14dp"
+        android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:layout_marginTop="24dp"
+        android:background="@drawable/bg_prev_row" />
+    <View android:layout_width="match_parent" android:layout_height="14dp"
+        android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:layout_marginTop="42dp"
+        android:background="@drawable/bg_prev_row" />
+
+    <LinearLayout
+        android:layout_width="wrap_content" android:layout_height="24dp"
+        android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="6dp"
+        android:gravity="center_vertical" android:orientation="horizontal" android:padding="3dp"
+        android:background="@drawable/bg_prev_capsule">
+        <LinearLayout
+            android:layout_width="wrap_content" android:layout_height="match_parent"
+            android:gravity="center_vertical" android:orientation="horizontal"
+            android:paddingStart="7dp" android:paddingEnd="8dp"
+            android:background="@drawable/bg_prev_capsule_sel">
+            <ImageView
+                android:layout_width="10dp" android:layout_height="10dp"
+                android:src="@drawable/ic_connect" app:tint="?attr/colorOnPrimaryContainer"
+                android:importantForAccessibility="no" />
+            <View android:layout_width="18dp" android:layout_height="3dp" android:layout_marginStart="4dp"
+                android:background="@drawable/bg_prev_label_cap" />
+        </LinearLayout>
+        <ImageView
+            android:layout_width="10dp" android:layout_height="10dp"
+            android:layout_marginStart="9dp" android:layout_marginEnd="9dp"
+            android:src="@drawable/ic_chat" app:tint="?attr/colorOnSurfaceVariant"
+            android:importantForAccessibility="no" />
+    </LinearLayout>
+</FrameLayout>

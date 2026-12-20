@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- in-app camera, Material 3 (app theme / dynamic colour):
+     [ top bar ] [ viewfinder: photo 4:3 / video 16:9 ] [ taken shots + Send ] [ shutter bar ] -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="?attr/colorSurface">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:fitsSystemWindows="true">
+
+        <!-- top bar: close | recording time | flash, grid -->
+        <FrameLayout
+            android:layout_width="match_parent" android:layout_height="64dp"
+            android:background="?attr/colorSurface">
+            <ImageButton
+                android:id="@+id/camClose" android:contentDescription="Close"
+                android:layout_width="44dp" android:layout_height="44dp"
+                android:layout_gravity="start|center_vertical" android:layout_marginStart="16dp"
+                android:padding="11dp" android:background="@drawable/bg_cam_tonal"
+                android:src="@drawable/ic_close" app:tint="?attr/colorOnSecondaryContainer" />
+            <TextView
+                android:id="@+id/camRecTime"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center" android:background="@drawable/bg_cam_rec"
+                android:paddingStart="14dp" android:paddingEnd="14dp"
+                android:paddingTop="6dp" android:paddingBottom="6dp"
+                android:textColor="?attr/colorOnErrorContainer"
+                android:textAppearance="?attr/textAppearanceTitleMedium" android:visibility="gone" />
+            <LinearLayout
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="end|center_vertical" android:layout_marginEnd="16dp"
+                android:orientation="horizontal">
+                <ImageButton
+                    android:id="@+id/camDoc" android:contentDescription="Document mode"
+                    android:layout_width="44dp" android:layout_height="44dp" android:padding="10dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_cam_tonal" android:src="@drawable/ic_cam_doc" />
+                <ImageButton
+                    android:id="@+id/camFlash" android:contentDescription="Flash"
+                    android:layout_width="44dp" android:layout_height="44dp" android:padding="10dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_cam_tonal" android:src="@drawable/ic_cam_flash_off" />
+                <ImageButton
+                    android:id="@+id/camGrid" android:contentDescription="Grid"
+                    android:layout_width="44dp" android:layout_height="44dp" android:padding="11dp"
+                    android:background="@drawable/bg_cam_tonal" android:src="@drawable/ic_cam_grid" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- viewfinder area: the box inside is centred and animates to the photo / video shape -->
+        <FrameLayout
+            android:id="@+id/previewHost"
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:background="?attr/colorSurface" android:clipChildren="true">
+            <FrameLayout
+                android:id="@+id/previewBox"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:layout_gravity="center" android:background="#000000">
+                <androidx.camera.view.PreviewView
+                    android:id="@+id/preview"
+                    android:layout_width="match_parent" android:layout_height="match_parent"
+                    app:scaleType="fillCenter" />
+                <com.quickchat.app.CameraGridView
+                    android:id="@+id/gridOverlay"
+                    android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:visibility="gone" />
+                <com.quickchat.app.DocOutlineView
+                    android:id="@+id/docOutline"
+                    android:layout_width="match_parent" android:layout_height="match_parent" />
+                <View
+                    android:id="@+id/focusRing"
+                    android:layout_width="68dp" android:layout_height="68dp"
+                    android:background="@drawable/bg_cam_focus" android:visibility="gone" />
+                <com.quickchat.app.PillSegmented
+                    android:id="@+id/zoomSeg"
+                    android:layout_width="wrap_content" android:layout_height="44dp"
+                    android:layout_gravity="center" />
+                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                    android:id="@+id/camSend" android:contentDescription="Send"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end" android:layout_margin="12dp"
+                    android:visibility="gone" app:srcCompat="@drawable/ic_send" />
+            </FrameLayout>
+        </FrameLayout>
+
+        <!-- bottom bar: shutter in the middle, camera switch on the right, PHOTO / VIDEO below -->
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:gravity="center_horizontal"
+            android:background="?attr/colorSurface" android:paddingTop="14dp" android:paddingBottom="14dp">
+            <FrameLayout android:layout_width="match_parent" android:layout_height="88dp">
+                <FrameLayout
+                    android:id="@+id/camShutter" android:contentDescription="Shutter"
+                    android:layout_width="84dp" android:layout_height="84dp" android:layout_gravity="center"
+                    android:background="@drawable/bg_cam_shutter_ring"
+                    android:clickable="true" android:focusable="true">
+                    <View
+                        android:id="@+id/camShutterFill"
+                        android:layout_width="68dp" android:layout_height="68dp" android:layout_gravity="center"
+                        android:background="@drawable/bg_cam_shutter_fill" />
+                </FrameLayout>
+                <ImageView
+                    android:id="@+id/camLast" android:contentDescription="Last shot"
+                    android:layout_width="56dp" android:layout_height="56dp"
+                    android:layout_gravity="center_vertical|start" android:layout_marginStart="32dp"
+                    android:scaleType="centerCrop" android:visibility="invisible"
+                    android:background="@drawable/bg_cam_last" android:clipToOutline="true" />
+                <ImageButton
+                    android:id="@+id/camFlip" android:contentDescription="Switch camera"
+                    android:layout_width="56dp" android:layout_height="56dp"
+                    android:layout_gravity="center_vertical|end" android:layout_marginEnd="32dp"
+                    android:padding="12dp" android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_cam_flip" app:tint="?attr/colorOnSurface" />
+            </FrameLayout>
+            <com.quickchat.app.PillSegmented
+                android:id="@+id/modeSeg"
+                android:layout_width="wrap_content" android:layout_height="42dp"
+                android:layout_marginTop="14dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- full-screen preview of the shots (swipe, remove) -->
+    <FrameLayout
+        android:id="@+id/previewOverlay"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#000000" android:visibility="gone" android:clickable="true">
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/shotPager"
+            android:layout_width="match_parent" android:layout_height="match_parent" />
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_gravity="top" android:orientation="horizontal" android:gravity="center_vertical"
+            android:fitsSystemWindows="true" android:padding="12dp">
+            <ImageButton
+                android:id="@+id/shotBack" android:contentDescription="Back"
+                android:layout_width="44dp" android:layout_height="44dp" android:padding="10dp"
+                android:background="@drawable/bg_cam_tonal" android:src="@drawable/ic_back"
+                app:tint="?attr/colorOnSecondaryContainer" />
+            <TextView
+                android:id="@+id/shotCount"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:gravity="center" android:textColor="#FFFFFF"
+                android:textAppearance="?attr/textAppearanceTitleMedium" />
+            <ImageButton
+                android:id="@+id/shotDelete" android:contentDescription="Remove"
+                android:layout_width="44dp" android:layout_height="44dp" android:padding="10dp"
+                android:background="@drawable/bg_cam_tonal" android:src="@drawable/ic_delete"
+                app:tint="?attr/colorOnSecondaryContainer" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- front camera "flash": the screen turns white for the shot -->
+    <View
+        android:id="@+id/screenFlash"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#FFFFFF" android:visibility="gone" />
+</FrameLayout>

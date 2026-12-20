@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="160dp"
+    android:height="180dp"
+    android:viewportWidth="160"
+    android:viewportHeight="180">
+
+    <!-- Soft Drop Shadow -->
+    <path
+        android:pathData="M 35 17 L 99 17 C 103 17 105.5 18.2 108.5 21.2 L 141.8 54.5 C 144.8 57.5 145 60 145 64 L 145 149 C 145 160.05 136.05 169 125 169 L 35 169 C 23.95 169 15 160.05 15 149 L 15 37 C 15 25.95 23.95 17 35 17 Z"
+        android:fillColor="#221D2B4E" />
+
+    <!-- Document Body with Gradient -->
+    <path
+        android:pathData="M 35 12 L 99 12 C 103 12 105.5 13.2 108.5 16.2 L 141.8 49.5 C 144.8 52.5 145 55 145 59 L 145 144 C 145 155.05 136.05 164 125 164 L 35 164 C 23.95 164 15 155.05 15 144 L 15 32 C 15 20.95 23.95 12 35 12 Z"
+        android:strokeColor="#0C7334"
+        android:strokeWidth="1.2">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="28"
+                android:startY="18"
+                android:endX="138"
+                android:endY="158">
+                <item android:offset="0.0" android:color="#44CA54" />
+                <item android:offset="0.52" android:color="#22A746" />
+                <item android:offset="1.0" android:color="#0E853D" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Glossy Inner Rim Highlight -->
+    <path
+        android:pathData="M 35.5 15.5 L 98.5 15.5 C 101.5 15.5 103.5 16.5 106 19 L 139 52 C 141.5 54.5 141.5 56.5 141.5 59.5 L 141.5 143.5 C 141.5 152.6 134.1 160.5 125 160.5 L 35.5 160.5 C 26.4 160.5 18.5 152.6 18.5 143.5 L 18.5 32.5 C 18.5 23.4 26.4 15.5 35.5 15.5 Z"
+        android:strokeColor="#99FFFFFF"
+        android:strokeWidth="2.2" />
+
+    <!-- Folded Flap Cast Shadow -->
+    <path
+        android:pathData="M 101 12 L 101 43 C 101 52.5 108.5 60 118 60 L 145 60 L 145 53 L 104 12 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="132"
+                android:startY="28"
+                android:endX="98"
+                android:endY="62">
+                <item android:offset="0.0" android:color="#38000000" />
+                <item android:offset="0.65" android:color="#16000000" />
+                <item android:offset="1.0" android:color="#00000000" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Folded Corner Flap -->
+    <path
+        android:pathData="M 102 12 C 104.5 12 106.5 13.3 108.8 15.6 L 142.4 49.2 C 144.7 51.5 145 53.5 145 56 L 116 56 C 108.27 56 102 49.73 102 42 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="104"
+                android:startY="52"
+                android:endX="138"
+                android:endY="18">
+                <item android:offset="0.0" android:color="#8EE79B" />
+                <item android:offset="0.55" android:color="#48C764" />
+                <item android:offset="1.0" android:color="#189543" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Flap Crease Highlight -->
+    <path
+        android:pathData="M 102.5 13.5 L 102.5 41.5 C 102.5 49.2 108.8 55.5 116.5 55.5 L 144 55.5"
+        android:strokeColor="#A6FFFFFF"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round" />
+
+    <!-- XLSX X & Grid -->
+    <path android:pathData="M 41 64 L 69 104 M 69 64 L 41 104" android:strokeColor="#FFFFFF" android:strokeWidth="9" android:strokeLineCap="round" />
+    <path android:pathData="M 83.00 82.00 H 113.00 A 5.00 5.00 0 0 1 118.00 87.00 V 127.00 A 5.00 5.00 0 0 1 113.00 132.00 H 83.00 A 5.00 5.00 0 0 1 78.00 127.00 V 87.00 A 5.00 5.00 0 0 1 83.00 82.00 Z" android:fillColor="#59148A3B" android:strokeColor="#FFFFFF" android:strokeWidth="5" />
+    <path android:pathData="M 98 82 L 98 132 M 78 98.6 L 118 98.6 M 78 115.3 L 118 115.3" android:strokeColor="#FFFFFF" android:strokeWidth="4.5" />
+</vector>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- one file waiting to be sent (tray above the message box) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content" android:layout_height="92dp"
+    android:layout_marginEnd="8dp">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/stCard"
+        android:layout_width="wrap_content" android:layout_height="84dp"
+        android:layout_marginTop="8dp"
+        app:cardElevation="0dp" app:strokeWidth="0dp" app:cardCornerRadius="16dp"
+        app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+        <FrameLayout
+            android:layout_width="wrap_content" android:layout_height="match_parent">
+            <ImageView
+                android:id="@+id/stThumb"
+                android:layout_width="84dp" android:layout_height="84dp"
+                android:scaleType="centerCrop" android:visibility="gone" />
+            <ImageView
+                android:id="@+id/stPlay"
+                android:layout_width="32dp" android:layout_height="32dp"
+                android:layout_gravity="center" android:padding="7dp"
+                android:background="@drawable/bg_play_overlay"
+                android:src="@drawable/ic_play" app:tint="@android:color/white"
+                android:visibility="gone" />
+            <LinearLayout
+                android:id="@+id/stDoc"
+                android:layout_width="wrap_content" android:layout_height="match_parent"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:paddingStart="12dp" android:paddingEnd="20dp"
+                android:visibility="gone">
+                <FrameLayout
+                    android:id="@+id/stIconBox"
+                    android:layout_width="48dp" android:layout_height="56dp">
+                    <ImageView
+                        android:id="@+id/stIcon"
+                        android:layout_width="24dp" android:layout_height="24dp"
+                        android:layout_gravity="center_horizontal|top" android:layout_marginTop="8dp" />
+                    <TextView
+                        android:id="@+id/stExt"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_gravity="bottom" android:layout_marginBottom="5dp"
+                        android:gravity="center" android:singleLine="true"
+                        android:textColor="@android:color/white" android:textSize="10sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+                <LinearLayout
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp" android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/stName"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:maxWidth="140dp" android:singleLine="true" android:ellipsize="middle"
+                        android:textColor="?attr/colorOnSurface" android:textSize="14sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/stSize"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textColor="?attr/colorOnSurfaceVariant" android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <ImageButton
+        android:id="@+id/stRemove"
+        android:layout_width="24dp" android:layout_height="24dp"
+        android:layout_gravity="top|end"
+        android:background="@drawable/bg_dark_circle" android:padding="6dp"
+        android:src="@drawable/ic_close" app:tint="@android:color/white"
+        android:contentDescription="Remove" />
+</FrameLayout>

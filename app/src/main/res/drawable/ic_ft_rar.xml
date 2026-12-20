@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="160dp"
+    android:height="180dp"
+    android:viewportWidth="160"
+    android:viewportHeight="180">
+
+    <path android:pathData="M 27.00 41.00 H 133.00 A 12.00 12.00 0 0 1 145.00 53.00 V 146.00 A 12.00 12.00 0 0 1 133.00 158.00 H 27.00 A 12.00 12.00 0 0 1 15.00 146.00 V 53.00 A 12.00 12.00 0 0 1 27.00 41.00 Z" android:fillColor="#221D2B4E" />
+    <path android:pathData="M 27.00 36.00 H 133.00 A 12.00 12.00 0 0 1 145.00 48.00 V 63.00 A 12.00 12.00 0 0 1 133.00 75.00 H 27.00 A 12.00 12.00 0 0 1 15.00 63.00 V 48.00 A 12.00 12.00 0 0 1 27.00 36.00 Z" android:strokeColor="#184FD1" android:strokeWidth="1">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="80" android:startY="36" android:endX="80" android:endY="75">
+                <item android:offset="0.0" android:color="#85B8FF" />
+                <item android:offset="0.3" android:color="#4588FD" />
+                <item android:offset="1.0" android:color="#1547C2" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M 27 39.5 L 133 39.5" android:strokeColor="#80FFFFFF" android:strokeWidth="2" android:strokeLineCap="round" />
+
+    <path android:pathData="M 27.00 75.00 H 133.00 A 12.00 12.00 0 0 1 145.00 87.00 V 102.00 A 12.00 12.00 0 0 1 133.00 114.00 H 27.00 A 12.00 12.00 0 0 1 15.00 102.00 V 87.00 A 12.00 12.00 0 0 1 27.00 75.00 Z" android:strokeColor="#7314AB" android:strokeWidth="1">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="80" android:startY="75" android:endX="80" android:endY="114">
+                <item android:offset="0.0" android:color="#E582FF" />
+                <item android:offset="0.3" android:color="#B63EE8" />
+                <item android:offset="1.0" android:color="#68109C" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M 27 78.5 L 133 78.5" android:strokeColor="#73FFFFFF" android:strokeWidth="2" android:strokeLineCap="round" />
+
+    <path android:pathData="M 27.00 114.00 H 133.00 A 12.00 12.00 0 0 1 145.00 126.00 V 141.00 A 12.00 12.00 0 0 1 133.00 153.00 H 27.00 A 12.00 12.00 0 0 1 15.00 141.00 V 126.00 A 12.00 12.00 0 0 1 27.00 114.00 Z" android:strokeColor="#128028" android:strokeWidth="1">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="80" android:startY="114" android:endX="80" android:endY="153">
+                <item android:offset="0.0" android:color="#7EF08B" />
+                <item android:offset="0.3" android:color="#35C44E" />
+                <item android:offset="1.0" android:color="#107824" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M 27 117.5 L 133 117.5" android:strokeColor="#73FFFFFF" android:strokeWidth="2" android:strokeLineCap="round" />
+
+    <path android:pathData="M 71.00 34.00 H 89.00 A 5.00 5.00 0 0 1 94.00 39.00 V 150.00 A 5.00 5.00 0 0 1 89.00 155.00 H 71.00 A 5.00 5.00 0 0 1 66.00 150.00 V 39.00 A 5.00 5.00 0 0 1 71.00 34.00 Z" android:strokeColor="#6E3508" android:strokeWidth="1.2">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="66" android:startY="94" android:endX="94" android:endY="94">
+                <item android:offset="0.0" android:color="#9C5418" />
+                <item android:offset="0.35" android:color="#D17F35" />
+                <item android:offset="1.0" android:color="#82420E" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M 70 36 L 70 153" android:strokeColor="#73F5B06C" android:strokeWidth="1.2" />
+    <path android:pathData="M 68.00 74.00 H 92.00 A 7.00 7.00 0 0 1 99.00 81.00 V 108.00 A 7.00 7.00 0 0 1 92.00 115.00 H 68.00 A 7.00 7.00 0 0 1 61.00 108.00 V 81.00 A 7.00 7.00 0 0 1 68.00 74.00 Z" android:strokeColor="#F7C443" android:strokeWidth="6.5" />
+</vector>

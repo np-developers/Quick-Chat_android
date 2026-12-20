@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path name="storage" path="." />
+    <files-path name="internal" path="." />
+    <!-- files shared to QuickChat from other apps (private copies) -->
+    <cache-path name="share" path="share/" />
+    <!-- photos / videos taken with the in-app camera -->
+    <cache-path name="camera" path="camera/" />
+</paths>
